@@ -114,7 +114,7 @@ function newRegistry(seed?: { search?: string; engines?: unknown; defaultId?: st
 }
 
 describe('SearchEngineRegistry — load and seed', () => {
-	it('load() with empty settings seeds 8 built-ins with DuckDuckGo default', async () => {
+	it('load() with empty settings seeds 8 built-ins with Yahoo default', async () => {
 		const { reg, settings } = newRegistry();
 		await reg.load();
 		expect(reg.list()).toHaveLength(BUILTIN_SEARCH_ENGINES.length);
@@ -162,11 +162,11 @@ describe('SearchEngineRegistry — load and seed', () => {
 		expect(reg.getDefault().id).toBe('seed-0');
 	});
 
-	it('getDefault() before load() returns hardcoded DuckDuckGo bootstrap', () => {
+	it('getDefault() before load() returns hardcoded Yahoo bootstrap', () => {
 		const { reg } = newRegistry();
 		const d = reg.getDefault();
 		expect(d.bang).toBe('ddg');
-		expect(d.urlTemplate).toBe('https://duckduckgo.com/?q=%s');
+		expect(d.urlTemplate).toBe('https://search.yahoo.com/search?p=%s');
 		expect(d.id).toBe('__bootstrap__');
 	});
 });
@@ -230,7 +230,7 @@ describe('SearchEngineRegistry — mutations', () => {
 		expect(reg.list()).toHaveLength(BUILTIN_SEARCH_ENGINES.length);
 	});
 
-	it('reset() wipes and reseeds built-ins with DuckDuckGo default', async () => {
+	it('reset() wipes and reseeds built-ins with Yahoo default', async () => {
 		const { reg } = newRegistry();
 		await reg.load();
 		await reg.add({ name: 'Kagi', bang: 'k', urlTemplate: 'https://kagi.com/?q=%s' });

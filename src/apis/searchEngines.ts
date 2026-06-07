@@ -65,9 +65,9 @@ export function parseAtPrefix(
 
 const BOOTSTRAP_ENGINE: SearchEngine = {
 	id: '__bootstrap__',
-	name: 'DuckDuckGo',
+	name: 'Yahoo',
 	bang: DEFAULT_BANG,
-	urlTemplate: 'https://duckduckgo.com/?q=%s',
+	urlTemplate: 'https://search.yahoo.com/search?p=%s',
 	builtIn: true,
 };
 

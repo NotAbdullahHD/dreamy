@@ -15,9 +15,9 @@ describe('proxy.search() via searchImpl', () => {
 		await registry.load();
 	});
 
-	it('plain text → default engine search (DuckDuckGo)', () => {
+	it('plain text → default engine search (Yahoo)', () => {
 		expect(searchImpl('hello world', registry))
-			.toBe('https://duckduckgo.com/?q=hello%20world');
+			.toBe('https://search.yahoo.com/search?p=hello%20world');
 	});
 
 	it('full URL → passthrough', () => {
@@ -37,7 +37,7 @@ describe('proxy.search() via searchImpl', () => {
 
 	it('unknown bang → default engine search of literal string', () => {
 		expect(searchImpl('!nope cats', registry))
-			.toBe('https://duckduckgo.com/?q=!nope%20cats');
+			.toBe('https://search.yahoo.com/search?p=!nope%20cats');
 	});
 
 	it('bang with empty query → engine template with empty %s', () => {
@@ -55,6 +55,6 @@ describe('proxy.search() via searchImpl', () => {
 
 	it('input with dot and space → default engine search (heuristic)', () => {
 		expect(searchImpl('hello.world foo', registry))
-			.toBe('https://duckduckgo.com/?q=hello.world%20foo');
+			.toBe('https://search.yahoo.com/search?p=hello.world%20foo');
 	});
 });

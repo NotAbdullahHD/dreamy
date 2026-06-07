@@ -125,7 +125,7 @@ mod tests {
 
     #[test]
     fn test_url_safety() {
-        let original = "https://www.duckduckgo.com/?q=e";
+        let original = "https://search.yahoo.com/search?p=e";
         let encoded = encode(original);
         // Ensure no raw ? & = / characters in output
         assert!(!encoded.contains('?'));

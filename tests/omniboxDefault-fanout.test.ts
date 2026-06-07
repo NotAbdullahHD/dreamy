@@ -5,7 +5,7 @@ function fakeDeps(overrides: Partial<DefaultModeDeps> = {}): DefaultModeDeps {
 	return {
 		query: 'hello',
 		searchEngines: {
-			getDefault: () => ({ id: '1', name: 'DuckDuckGo', bang: 'ddg', urlTemplate: 'https://duckduckgo.com/?q=%s', builtIn: true }),
+			getDefault: () => ({ id: '1', name: 'Yahoo', bang: 'ddg', urlTemplate: 'https://search.yahoo.com/search?p=%s', builtIn: true }),
 		} as any,
 		tabs: { searchOpen: vi.fn().mockReturnValue([]) } as any,
 		history: { searchEntries: vi.fn().mockReturnValue([]) } as any,
